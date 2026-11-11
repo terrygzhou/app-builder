@@ -137,9 +137,7 @@
             ],
             "timeout": 24,
             "timeout_unit": "hour",
-            "delivery_methods": [
-              { "id": "webapp", "type": "webapp", "enabled": true }
-            ]
+            "delivery_methods": [{"id": "8de462ab-8df9-4712-82d8-14e863656a7a", "type": "webapp", "enabled": true, "config": {}}]
           }
         },
         {
@@ -203,9 +201,7 @@
             ],
             "timeout": 24,
             "timeout_unit": "hour",
-            "delivery_methods": [
-              { "id": "webapp", "type": "webapp", "enabled": true }
-            ]
+            "delivery_methods": [{"id": "036ae4ab-83be-4655-85ef-27a92cfa9088", "type": "webapp", "enabled": true, "config": {}}]
           }
         },
         {
@@ -269,9 +265,7 @@
             ],
             "timeout": 48,
             "timeout_unit": "hour",
-            "delivery_methods": [
-              { "id": "webapp", "type": "webapp", "enabled": true }
-            ]
+            "delivery_methods": [{"id": "38b02e3a-3f09-433c-8ed8-01d016985d3e", "type": "webapp", "enabled": true, "config": {}}]
           }
         },
         {
