@@ -1,0 +1,6 @@
+# Debug / scratch artifacts — not part of the canonical deliverable
+docs/dify-website-build-workflow/_runtime/*.txt
+docs/dify-website-build-workflow/_runtime/db_draft_graph.*
+docs/dify-website-build-workflow/_runtime/edges_pretty.json
+docs/dify-website-build-workflow/_runtime/eyw_draft_graph_before.json
+docs/dify-website-build-workflow/_runtime/eyw_draft_graph_backup.json

@@ -15,7 +15,7 @@ Dify node types, how HIL branching is realised, and the import/run sequence.
 | `hil_spec` | `human-input` | no (HIL) | Review spec: approve / revise |
 | `llm_gen_code` | `llm` | yes | Buildable scaffold (files + next_steps) |
 | `hil_build` | `human-input` | no (HIL) | Review scaffold: ship / rework |
-| `deploy` | `tool` (http) | no | Optional ship target (bind per site) |
+| `deploy` | `code` (python3) | no | Assemble `wrangler deploy` command + target URL from HIL build feedback, project name, and domain. Replaced original `tool` (http) node with no provider configured. |
 | `build_manifest` | `code` (python3) | no | Assemble End manifest |
 | `end-1` | `end` | no | Expose tokens / spec / code / manifest |
 

@@ -31,7 +31,7 @@ start -> [LLM REA design] -> HIL(design) -> [LLM speckit spec] -> HIL(spec)
   each emits a structured artefact and re-runs when its HIL gate sends it back.
 - **HIL nodes** (`hil_design`, `hil_spec`, `hil_build`): pause the run for a
   human approve/revise (or ship/rework) decision.
-- **`deploy`** (http tool, optional): the ship target, bound per site.
+- **`deploy`** (python code node, optional): assembles the `wrangler deploy` command + target URL from the build feedback, project name, and domain. Replaced the original empty `http` tool node that had no provider configured.
 - **`build_manifest`** (python3): assembles the final manifest at `end`.
 
 ## Prerequisites
@@ -85,6 +85,6 @@ Record evidence here.
 ## Known open items
 
 - LLM model `provider`/`name` are placeholders in the DSL (bind in UI).
-- `deploy` URL is a placeholder (bind per site before "ship").
+- `deploy` code node emits `deploy_cmd` (wrangler command) and `target_url` — adjust the Python template per site before "ship".
 - Re-confirm the exact Human-Input import contract against the running Dify
   version; adjust the DSL if the runtime schema differs.
