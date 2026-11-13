@@ -4,3 +4,14 @@ docs/dify-website-build-workflow/_runtime/db_draft_graph.*
 docs/dify-website-build-workflow/_runtime/edges_pretty.json
 docs/dify-website-build-workflow/_runtime/eyw_draft_graph_before.json
 docs/dify-website-build-workflow/_runtime/eyw_draft_graph_backup.json
+
+# Graph debug artifacts
+_eyw_graph_fixed.json
+_eyw_graph_raw.txt
+_eyw_published_raw.txt
+_push_graph.sql
+debug_graph_trace.py
+graph_debug.json
+trace_engine.py
+# Python bytecode
+__pycache__/

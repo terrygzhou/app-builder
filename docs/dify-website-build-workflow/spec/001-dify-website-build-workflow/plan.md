@@ -8,7 +8,7 @@ Dify node types, how HIL branching is realised, and the import/run sequence.
 
 | id | Dify node type | LLM-backed? | Role |
 |---|---|---|---|
-| `start-1` | `start` | no | Parameterised inputs (6 vars) |
+| `start` | `start` | no | Parameterised inputs (6 vars) |
 | `llm_rea_design` | `llm` | yes | REA-style design-system extraction -> tokens JSON |
 | `hil_design` | `human-input` | no (HIL) | Review design tokens: approve / revise |
 | `llm_gen_spec` | `llm` | yes | speckit-style spec from approved tokens + brief |
@@ -49,7 +49,7 @@ Each HIL node carries at least one enabled `delivery_method`
 - Downstream HIL fields feed forward: `{{#hil_design.design_tokens#}}` ->
   `llm_gen_spec`; `{{#hil_spec.spec#}}` -> `llm_gen_code`.
 - `build_manifest` (python3) reads `hil_design.design_tokens`,
-  `hil_spec.spec`, `llm_gen_code.text`, `start-1.project_name` and tolerates
+  `hil_spec.spec`, `llm_gen_code.text`, `start.project_name` and tolerates
   unparsable codegen JSON.
 - `end-1` exposes `design_tokens`, `spec`, `site_code`, `manifest`.
 

@@ -1,0 +1,14 @@
+{
+  "run_id": "bb13ac82-b4ec-4dba-adc9-8124287f2e10",
+  "final_status": 404,
+  "brief": {
+    "project_name": "Nimbus Analytics",
+    "domain": "nimbus-analytics.example",
+    "reference_urls": "https://linear.app, https://stripe.com",
+    "target_site_type": "marketing/landing",
+    "tech_stack": "nextjs",
+    "brand_brief": "Modern B2B SaaS analytics platform. Clean, data-dense, trustworthy. Navy + electric blue accents."
+  },
+  "hil_submissions": {},
+  "node_count": 0
+}

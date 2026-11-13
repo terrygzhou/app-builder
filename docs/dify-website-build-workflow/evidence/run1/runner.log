@@ -1,0 +1,8 @@
+run started: fb85aebc-1f70-42fa-b6e9-241d1d14f933 finished_in_stream: succeeded
+Traceback (most recent call last):
+  File "/home/terry/projects/app-builder/docs/dify-website-build-workflow/evidence/run1/hil_run.py", line 164, in <module>
+    main()
+  File "/home/terry/projects/app-builder/docs/dify-website-build-workflow/evidence/run1/hil_run.py", line 121, in main
+    status = (d.get("workflow_run_status") or d.get("status") or "").lower() if isinstance(d, dict) else None
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'lower'

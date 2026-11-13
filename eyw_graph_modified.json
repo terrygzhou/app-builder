@@ -1,0 +1,744 @@
+{
+  "edges": [
+    {
+      "id": "start->llm_rea_design",
+      "data": {
+        "isInLoop": false,
+        "sourceType": "start",
+        "targetType": "llm",
+        "isInIteration": false
+      },
+      "type": "custom",
+      "source": "start",
+      "target": "llm_rea_design",
+      "zIndex": 0,
+      "selected": false,
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "llm_rea_design->hil_design",
+      "data": {
+        "isInLoop": false,
+        "sourceType": "llm",
+        "targetType": "human-input",
+        "isInIteration": false
+      },
+      "type": "custom",
+      "source": "llm_rea_design",
+      "target": "hil_design",
+      "zIndex": 0,
+      "selected": false,
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "hil_design->llm_gen_spec",
+      "data": {
+        "isInLoop": false,
+        "sourceType": "human-input",
+        "targetType": "llm",
+        "isInIteration": false
+      },
+      "type": "custom",
+      "source": "hil_design",
+      "target": "llm_gen_spec",
+      "zIndex": 0,
+      "selected": false,
+      "sourceHandle": "approve",
+      "targetHandle": "target"
+    },
+    {
+      "id": "llm_gen_spec->hil_spec",
+      "data": {
+        "isInLoop": false,
+        "sourceType": "llm",
+        "targetType": "human-input",
+        "isInIteration": false
+      },
+      "type": "custom",
+      "source": "llm_gen_spec",
+      "target": "hil_spec",
+      "zIndex": 0,
+      "selected": false,
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "hil_spec->llm_gen_code",
+      "data": {
+        "isInLoop": false,
+        "sourceType": "human-input",
+        "targetType": "llm",
+        "isInIteration": false
+      },
+      "type": "custom",
+      "source": "hil_spec",
+      "target": "llm_gen_code",
+      "zIndex": 0,
+      "selected": false,
+      "sourceHandle": "approve",
+      "targetHandle": "target"
+    },
+    {
+      "id": "llm_gen_code->hil_build",
+      "data": {
+        "isInLoop": false,
+        "sourceType": "llm",
+        "targetType": "human-input",
+        "isInIteration": false
+      },
+      "type": "custom",
+      "source": "llm_gen_code",
+      "target": "hil_build",
+      "zIndex": 0,
+      "selected": false,
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "hil_build->deploy",
+      "data": {
+        "isInLoop": false,
+        "sourceType": "human-input",
+        "targetType": "code",
+        "isInIteration": false
+      },
+      "type": "custom",
+      "source": "hil_build",
+      "target": "deploy",
+      "zIndex": 0,
+      "selected": false,
+      "sourceHandle": "ship",
+      "targetHandle": "target"
+    },
+    {
+      "id": "deploy->build_manifest",
+      "data": {
+        "isInLoop": false,
+        "sourceType": "code",
+        "targetType": "code",
+        "isInIteration": false
+      },
+      "type": "custom",
+      "source": "deploy",
+      "target": "build_manifest",
+      "zIndex": 0,
+      "selected": false,
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "build_manifest->end-1",
+      "data": {
+        "isInLoop": false,
+        "sourceType": "code",
+        "targetType": "end",
+        "isInIteration": false
+      },
+      "type": "custom",
+      "source": "build_manifest",
+      "target": "end-1",
+      "zIndex": 0,
+      "selected": false,
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "hil_spec->llm_gen_spec",
+      "data": {
+        "isInLoop": false,
+        "sourceType": "human-input",
+        "targetType": "llm",
+        "isInIteration": false
+      },
+      "type": "custom",
+      "source": "hil_spec",
+      "target": "llm_gen_spec",
+      "zIndex": 0,
+      "selected": false,
+      "sourceHandle": "revise",
+      "targetHandle": "target"
+    },
+    {
+      "id": "hil_build->llm_gen_code",
+      "data": {
+        "isInLoop": false,
+        "sourceType": "human-input",
+        "targetType": "llm",
+        "isInIteration": false
+      },
+      "type": "custom",
+      "source": "hil_build",
+      "target": "llm_gen_code",
+      "zIndex": 0,
+      "selected": false,
+      "sourceHandle": "rework",
+      "targetHandle": "target"
+    },
+    {
+      "source": "hil_design",
+      "target": "aggr_design",
+      "sourceHandle": "revise"
+    },
+    {
+      "source": "aggr_design",
+      "target": "llm_rea_design",
+      "sourceHandle": "source"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "data": {
+        "desc": "Workflow inputs -- parameterise for any new site.",
+        "type": "start",
+        "title": "start",
+        "variables": [
+          {
+            "type": "text-input",
+            "label": "Project name",
+            "required": true,
+            "variable": "project_name",
+            "description": "Short slug/name of the site to build."
+          },
+          {
+            "type": "text-input",
+            "label": "Domain",
+            "required": false,
+            "variable": "domain",
+            "description": "e.g. eywalink.org"
+          },
+          {
+            "type": "paragraph",
+            "label": "Reference sites (REA)",
+            "required": true,
+            "variable": "reference_urls",
+            "description": "Comma-separated design references, e.g. site123.com, base-44. Observed via REA website-observation."
+          },
+          {
+            "type": "select",
+            "label": "Site type",
+            "options": [
+              "marketing/landing",
+              "product",
+              "docs",
+              "portfolio",
+              "e-commerce",
+              "other"
+            ],
+            "required": true,
+            "variable": "target_site_type"
+          },
+          {
+            "type": "select",
+            "label": "Tech stack",
+            "default": "astro",
+            "options": [
+              "astro",
+              "nextjs",
+              "plain-html",
+              "other"
+            ],
+            "required": false,
+            "variable": "tech_stack"
+          },
+          {
+            "type": "paragraph",
+            "label": "Brand brief",
+            "required": true,
+            "variable": "brand_brief",
+            "description": "Audience, tone, value props, mission."
+          }
+        ]
+      },
+      "type": "start",
+      "position": {
+        "x": 40,
+        "y": 260
+      }
+    },
+    {
+      "id": "llm_rea_design",
+      "data": {
+        "desc": "LLM (REA): reverse-engineer the design system from reference sites -> design tokens JSON. Re-runs on 'revise' to fold in reviewer feedback.",
+        "type": "llm",
+        "model": {
+          "mode": "chat",
+          "name": "qwen3.8-27b",
+          "provider": "langgenius/openai_api_compatible/openai_api_compatible",
+          "completion_params": {}
+        },
+        "title": "llm_rea_design",
+        "vision": {
+          "enabled": false
+        },
+        "context": {
+          "enabled": false,
+          "variable_selector": []
+        },
+        "prompt_config": {
+          "jinja2": true,
+          "jinja2_variables": []
+        },
+        "prompt_template": [
+          {
+            "role": "system",
+            "text": "You are the EyWALink website-build orchestrator. Be precise, emit valid JSON where requested, and never fabricate sources or observations you did not make."
+          },
+          {
+            "role": "user",
+            "text": "Reverse-engineer the visual & structural design system for a NEW website project, referencing the provided reference sites via the REA (reverse-engineer-anything) website-observation method: observe the live references (layout, type, colour, spacing, components, motion, a11y), then separate observed behaviour from design intent.\n\nProject: {{#start.project_name#}}\nDomain: {{#start.domain#}}\nReference sites: {{#start.reference_urls#}}\nTarget site type: {{#start.target_site_type#}}\nBrand brief: {{#start.brand_brief#}}\n\n{% set feedback = aggr_design.result|default(\"\") %}\n{% if feedback %}\nReviewer feedback to incorporate before re-emitting tokens:\n{{ feedback }}\n{% else %}\nNo previous reviewer feedback. Generate the initial design tokens from the reference sites above.\n{% endif %}\n\nEmit ONLY a JSON object with this exact shape:\n{\n  \"design_tokens\": {\n    \"color_palette\": [\"#hex\"],\n    \"typography\": {\"font_scale\": [], \"families\": [], \"line_height\": []},\n    \"spacing_scale\": [0, 4, 8, 16, 24, 32, 48],\n    \"components\": [\"name: notes\"],\n    \"layout_patterns\": [\"...\"],\n    \"motion\": [\"...\"],\n    \"accessibility_notes\": [\"...\"]\n  },\n  \"design_rationale\": \"what was observed vs. deliberate design choice\",\n  \"reuse_notes\": \"how these tokens standardise repeatable site builds\"\n}\n"
+          }
+        ],
+        "reasoning_format": "separated",
+        "structured_output_switch_on": false
+      },
+      "type": "llm",
+      "position": {
+        "x": 240,
+        "y": 260
+      }
+    },
+    {
+      "id": "hil_design",
+      "data": {
+        "desc": "HIL #1: reviewer approves or revises the reverse-engineered design system.",
+        "type": "human-input",
+        "title": "hil_design",
+        "inputs": [
+          {
+            "type": "paragraph",
+            "default": {
+              "type": "constant",
+              "value": "{{#llm_rea_design.text#}}"
+            },
+            "output_variable_name": "design_tokens"
+          },
+          {
+            "type": "paragraph",
+            "default": {
+              "type": "constant",
+              "value": ""
+            },
+            "output_variable_name": "design_feedback"
+          }
+        ],
+        "timeout": 24,
+        "form_content": "Review the reverse-engineered design system for {{#start.project_name#}}. Approve to proceed to the spec, or Revise & re-run with design feedback.",
+        "timeout_unit": "hour",
+        "user_actions": [
+          {
+            "id": "approve",
+            "title": "Approve",
+            "button_style": "primary"
+          },
+          {
+            "id": "revise",
+            "title": "Revise & re-run",
+            "button_style": "default"
+          }
+        ],
+        "delivery_methods": [
+          {
+            "id": "8de462ab-8df9-4712-82d8-14e863656a7a",
+            "type": "webapp",
+            "config": {},
+            "enabled": true
+          }
+        ]
+      },
+      "type": "human-input",
+      "position": {
+        "x": 440,
+        "y": 260
+      }
+    },
+    {
+      "id": "llm_gen_spec",
+      "data": {
+        "desc": "LLM: generate a speckit-style implementation spec from the APPROVED design tokens + brand brief. Re-runs on 'revise' to fold in spec feedback.",
+        "type": "llm",
+        "model": {
+          "mode": "chat",
+          "name": "qwen3.8-27b",
+          "provider": "langgenius/openai_api_compatible/openai_api_compatible",
+          "completion_params": {}
+        },
+        "title": "llm_gen_spec",
+        "vision": {
+          "enabled": false
+        },
+        "context": {
+          "enabled": false,
+          "variable_selector": []
+        },
+        "prompt_config": {
+          "jinja2_variables": []
+        },
+        "prompt_template": [
+          {
+            "role": "system",
+            "text": "You are the EyWALink website-build orchestrator. Emit a valid, complete Spec-Kit (speckit) feature specification in markdown. Do not invent requirements the inputs do not support; mark anything unclear with [NEEDS CLARIFICATION: ...]."
+          },
+          {
+            "role": "user",
+            "text": "From the APPROVED design tokens and the brand brief, write a speckit-style implementation specification (matching Spec-Kit spec-template.md) for the website project.\n\nProject: {{#start.project_name#}} / Domain: {{#start.domain#}} / Site type: {{#start.target_site_type#}} / Tech: {{#start.tech_stack#}}\nApproved design tokens (JSON):\n{{#hil_design.design_tokens#}}\nBrand brief: {{#start.brand_brief#}}\n\nIf a previous spec review is present, incorporate this reviewer feedback before re-emitting the spec:\n{% set spec_fb = hil_spec.spec_feedback|default(\"\") %}\n{% if spec_fb %}{{ spec_fb }}{% else %}No previous spec feedback yet. Generate the initial spec.{{ endif %}\n\nFollow the Spec-Kit spec template sections exactly: 'User Scenarios & Testing' (prioritised user stories P1..Pn, each independently testable, with Acceptance Scenarios in Given/When/Then), 'Edge Cases', 'Requirements' (FR-001.. functional requirements), 'Key Entities' (if data), 'Success Criteria' (SC-001.. measurable), 'Assumptions'. Also add a 'Page Inventory' (route + purpose + key components) and a 'Component List' (component + props) tailored to the site.\nEmit ONLY the markdown spec document (start with '# Feature Specification: <project_name>')."
+          }
+        ],
+        "reasoning_format": "separated",
+        "structured_output_switch_on": false
+      },
+      "type": "llm",
+      "position": {
+        "x": 840,
+        "y": 260
+      }
+    },
+    {
+      "id": "hil_spec",
+      "data": {
+        "desc": "HIL #2: reviewer approves or revises the generated spec before codegen.",
+        "type": "human-input",
+        "title": "hil_spec",
+        "inputs": [
+          {
+            "type": "paragraph",
+            "default": {
+              "type": "constant",
+              "value": "{{#llm_gen_spec.text#}}"
+            },
+            "output_variable_name": "spec"
+          },
+          {
+            "type": "paragraph",
+            "default": {
+              "type": "constant",
+              "value": ""
+            },
+            "output_variable_name": "spec_feedback"
+          }
+        ],
+        "timeout": 24,
+        "form_content": "Review the generated spec for {{#start.project_name#}} before code generation. Approve to proceed, or Revise & re-run with feedback.",
+        "timeout_unit": "hour",
+        "user_actions": [
+          {
+            "id": "approve",
+            "title": "Approve",
+            "button_style": "primary"
+          },
+          {
+            "id": "revise",
+            "title": "Revise & re-run",
+            "button_style": "default"
+          }
+        ],
+        "delivery_methods": [
+          {
+            "id": "036ae4ab-83be-4655-85ef-27a92cfa9088",
+            "type": "webapp",
+            "config": {},
+            "enabled": true
+          }
+        ]
+      },
+      "type": "human-input",
+      "position": {
+        "x": 1040,
+        "y": 260
+      }
+    },
+    {
+      "id": "llm_gen_code",
+      "data": {
+        "desc": "LLM: generate the site scaffold (file manifest + primary files) from the approved spec + tokens. Re-runs on 'rework' to fold in build feedback.",
+        "type": "llm",
+        "model": {
+          "mode": "chat",
+          "name": "qwen3.8-27b",
+          "provider": "langgenius/openai_api_compatible/openai_api_compatible",
+          "completion_params": {}
+        },
+        "title": "llm_gen_code",
+        "vision": {
+          "enabled": false
+        },
+        "context": {
+          "enabled": false,
+          "variable_selector": []
+        },
+        "prompt_config": {
+          "jinja2_variables": []
+        },
+        "prompt_template": [
+          {
+            "role": "system",
+            "text": "You are the EyWALink website-build orchestrator. Generate a minimal, correct, buildable site scaffold that respects the approved design tokens. Do not fabricate; keep files small and consistent with the spec."
+          },
+          {
+            "role": "user",
+            "text": "Generate the site scaffold for the approved spec using tech stack {{#start.tech_stack#}} (default Astro, matching EyWALink). Respect the design tokens:\n{{#hil_design.design_tokens#}}\nApproved spec:\n{{#hil_spec.spec#}}\n\nIf a previous build review is present, incorporate this reviewer feedback before re-emitting the scaffold:\n{% set build_fb = hil_build.build_feedback|default(\"\") %}\n{% if build_fb %}{{ build_fb }}{% else %}No previous build feedback yet. Generate the initial scaffold.{{ endif %}\n\nEmit ONLY a JSON object with this exact shape:\n{ \"files\": [ { \"path\": \"src/pages/index.astro\", \"content\": \"...\" } ], \"next_steps\": [\"pnpm install\", \"pnpm build\", \"...\" ] }"
+          }
+        ],
+        "reasoning_format": "separated",
+        "structured_output_switch_on": false
+      },
+      "type": "llm",
+      "position": {
+        "x": 1440,
+        "y": 260
+      }
+    },
+    {
+      "id": "hil_build",
+      "data": {
+        "desc": "HIL #3: reviewer reviews the generated scaffold; decide ship or rework.",
+        "type": "human-input",
+        "title": "hil_build",
+        "inputs": [
+          {
+            "type": "paragraph",
+            "default": {
+              "type": "constant",
+              "value": "{{#llm_gen_code.text#}}"
+            },
+            "output_variable_name": "code"
+          },
+          {
+            "type": "paragraph",
+            "default": {
+              "type": "constant",
+              "value": ""
+            },
+            "output_variable_name": "build_feedback"
+          }
+        ],
+        "timeout": 48,
+        "form_content": "Review the generated site scaffold for {{#start.project_name#}}. Ship to deploy, or Rework & re-run with feedback.",
+        "timeout_unit": "hour",
+        "user_actions": [
+          {
+            "id": "ship",
+            "title": "Ship",
+            "button_style": "primary"
+          },
+          {
+            "id": "rework",
+            "title": "Rework & re-run",
+            "button_style": "default"
+          }
+        ],
+        "delivery_methods": [
+          {
+            "id": "38b02e3a-3f09-430c-8ed8-01d016985d3e",
+            "type": "webapp",
+            "config": {},
+            "enabled": true
+          }
+        ]
+      },
+      "type": "human-input",
+      "position": {
+        "x": 1640,
+        "y": 260
+      }
+    },
+    {
+      "id": "deploy",
+      "data": {
+        "code": "import json\ndef main(build_feedback: str, project: str, domain: str) -> dict:\n    return {\"deploy_cmd\": f\"wrangler deploy --name={project} --output-dir=dist\", \"target_url\": f\"https://{domain or 'example.com'}\"}\n",
+        "desc": "Code: assemble deploy config (wrangler / CI command + target URL).",
+        "type": "code",
+        "title": "deploy",
+        "outputs": {
+          "deploy_cmd": {
+            "type": "string",
+            "value": ""
+          },
+          "target_url": {
+            "type": "string",
+            "value": ""
+          }
+        },
+        "variables": [
+          {
+            "type": "string",
+            "variable": "build_feedback",
+            "value_selector": [
+              "hil_build",
+              "build_feedback"
+            ]
+          },
+          {
+            "type": "string",
+            "variable": "project",
+            "value_selector": [
+              "start",
+              "project_name"
+            ]
+          },
+          {
+            "type": "string",
+            "variable": "domain",
+            "value_selector": [
+              "start",
+              "domain"
+            ]
+          }
+        ],
+        "dependencies": [],
+        "code_language": "python3"
+      },
+      "type": "code",
+      "position": {
+        "x": 2040,
+        "y": 260
+      }
+    },
+    {
+      "id": "build_manifest",
+      "data": {
+        "code": "import json\ndef main(design: str, spec: str, code: str, project: str) -> dict:\n    files, nexts = [], []\n    try:\n        parsed = json.loads(code)\n        files = parsed.get(\"files\", [])\n        nexts = parsed.get(\"next_steps\", [])\n    except Exception:\n        files = []\n        nexts = [\"codegen JSON could not be parsed; review the raw code text manually\"]\n    return {\"manifest\": {\n        \"project\": project,\n        \"design_tokens\": design,\n        \"spec_markdown\": spec,\n        \"files\": files,\n        \"next_steps\": nexts,\n        \"status\": \"ready-for-commit\",\n    }}\n",
+        "desc": "Code: assemble the final build manifest (what to commit where + next steps).",
+        "type": "code",
+        "title": "build_manifest",
+        "outputs": {
+          "manifest": {
+            "type": "object",
+            "value": {}
+          }
+        },
+        "variables": [
+          {
+            "type": "string",
+            "variable": "design",
+            "value_selector": [
+              "hil_design",
+              "design_tokens"
+            ]
+          },
+          {
+            "type": "string",
+            "variable": "spec",
+            "value_selector": [
+              "hil_spec",
+              "spec"
+            ]
+          },
+          {
+            "type": "string",
+            "variable": "code",
+            "value_selector": [
+              "llm_gen_code",
+              "text"
+            ]
+          },
+          {
+            "type": "string",
+            "variable": "project",
+            "value_selector": [
+              "start",
+              "project_name"
+            ]
+          }
+        ],
+        "dependencies": [],
+        "code_language": "python3"
+      },
+      "type": "code",
+      "position": {
+        "x": 2240,
+        "y": 260
+      }
+    },
+    {
+      "id": "end-1",
+      "data": {
+        "type": "end",
+        "title": "end",
+        "outputs": [
+          {
+            "variable": "design_tokens",
+            "value_type": "string",
+            "value_selector": [
+              "hil_design",
+              "design_tokens"
+            ]
+          },
+          {
+            "variable": "spec",
+            "value_type": "string",
+            "value_selector": [
+              "hil_spec",
+              "spec"
+            ]
+          },
+          {
+            "variable": "site_code",
+            "value_type": "string",
+            "value_selector": [
+              "llm_gen_code",
+              "text"
+            ]
+          },
+          {
+            "variable": "manifest",
+            "value_type": "object",
+            "value_selector": [
+              "build_manifest",
+              "manifest"
+            ]
+          }
+        ]
+      },
+      "type": "end",
+      "position": {
+        "x": 2440,
+        "y": 260
+      }
+    },
+    {
+      "id": "aggr_design",
+      "type": "variable-assigner",
+      "position": {
+        "x": 700,
+        "y": 50
+      },
+      "positionAbsolute": {
+        "x": 700,
+        "y": 50
+      },
+      "width": 244,
+      "height": 52,
+      "selected": false,
+      "zIndex": 0,
+      "data": {
+        "title": "aggr_design",
+        "desc": "Coalesces HIL design feedback (empty on first pass).",
+        "type": "variable-assigner",
+        "version": "2",
+        "items": [
+          {
+            "id": "aggr1",
+            "variable_selector": [
+              "hil_design",
+              "design_feedback"
+            ],
+            "input_type": "string",
+            "value_type": "string",
+            "value": {
+              "type": "variable",
+              "value_selector": [
+                "hil_design",
+                "design_feedback"
+              ]
+            },
+            "loop_id": "",
+            "logic": ""
+          }
+        ]
+      }
+    }
+  ]
+}

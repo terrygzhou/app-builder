@@ -13,7 +13,8 @@ different website only changes the start inputs — never the workflow.
 
 | Path | What it is |
 |---|---|
-| `workflow.json` | The Dify DSL (import into Dify CE). |
+| `workflow-dify.json` | The Dify CE 1.17.1 import envelope (import into Dify CE). |
+| `workflow.json` | The bare workflow graph (used by tests). |
 | `spec/001-.../spec.md` | speckit feature specification (FR/SC). |
 | `spec/001-.../constitution.md` | Project principles (zero lock-in, HIL authority). |
 | `spec/001-.../plan.md` | Technical design: nodes, HIL branching, wiring. |
@@ -55,7 +56,7 @@ start -> [LLM REA design] -> HIL(design) -> [LLM speckit spec] -> HIL(spec)
 ## How to use
 
 1. Start the Dify stack + set `APP_WEB_URL`.
-2. Import `workflow.json`; bind a chat model to each LLM node.
+2. Import `workflow-dify.json`; bind a chat model to each LLM node.
 3. Provide start inputs: `project_name`, `domain`, `reference_urls`
    (e.g. `site123.com, base-44`), `target_site_type`, `tech_stack`,
    `brand_brief`.
@@ -77,10 +78,10 @@ are the standardised, reusable output that makes the next build fast.
 
 ## Verification before "Done"
 
-Run the T2.4 validator in `spec/001-.../tasks.md` (parses the DSL and checks
-every `{{#..#}}` prompt reference and every code-node `value_selector` resolves
-to an existing node), then complete T3–T4 against the running Dify instance.
-Record evidence here.
+Run the T2.4 test suite in `tests/test_workflow_dsl.py` (38 pytest tests,
+validates every `{{#..#}}` prompt reference, code-node `value_selector`, HIL
+wiring, start variables, and end outputs), then complete T3–T5 against the
+running Dify instance. Record evidence here.
 
 ## Known open items
 
